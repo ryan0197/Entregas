@@ -191,7 +191,7 @@ async function salvar(){
     if(edId){
       await db.collection("pedidos").doc(edId).update(d);
       const p = pedidos.find(x=>x.id===edId);
-      if(p && p.estado==="final") await db.collection("conferencia").doc(edId).set({cliente:d.cliente,itens,quando:p.finalizado});
+      if(p && p.estado==="final") await db.collection("conferencia").doc(edId).set({cliente:d.cliente,quando:p.finalizado});
     }
     else await db.collection("pedidos").add({...d,estado:"pendente",criado:Date.now()});
     fechar(); aba = edId ? aba : "pendente"; desenhar();
@@ -202,7 +202,7 @@ async function mover(id,estado){
   const u = {estado, finalizado: estado==="final" ? Date.now() : firebase.firestore.FieldValue.delete()};
   const p = pedidos.find(x=>x.id===id), c = db.collection("conferencia").doc(id), b = db.batch();
   b.update(db.collection("pedidos").doc(id), u);
-  if(estado==="final") b.set(c,{cliente:p.cliente,itens:p.itens||[],quando:u.finalizado});
+  if(estado==="final") b.set(c,{cliente:p.cliente,quando:u.finalizado});
   else if(p.estado==="final") b.delete(c);
   try{await b.commit()}catch(e){alert("Erro: "+e.message)}
 }
