@@ -93,7 +93,7 @@ function iniciar(){
     $("sair").hidden = !u;
     if(!u){$("st").textContent="";return}
     loja = u.email===EMAIL_LOJA;
-    $("novo").hidden = !loja;
+    $("novo").hidden = !false;
     let q = db.collection("pedidos");
     if(!loja) q = q.where("estado","in",["pendente","entrega"]);
     q.onSnapshot(s=>{
