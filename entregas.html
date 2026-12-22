@@ -93,7 +93,7 @@ function iniciar(){
     $("sair").hidden = !u;
     if(!u){$("st").textContent="";return}
     loja = u.email===EMAIL_LOJA;
-    $("novo").hidden = !false;
+    $("novo").hidden = false;
     let q = db.collection("pedidos");
     if(!loja) q = q.where("estado","in",["pendente","entrega"]);
     q.onSnapshot(s=>{
@@ -137,7 +137,7 @@ function cards(){
     if(p.estado==="pendente") bt = `<button class="ok" onclick="mover('${p.id}','entrega')">Aceitar</button>`;
     if(p.estado==="entrega") bt = `<button class="go" onclick="mover('${p.id}','final')">Finalizar</button><button onclick="mover('${p.id}','pendente')">Voltar</button>`;
     if(p.estado==="final") bt = `<button onclick="mover('${p.id}','entrega')">Reabrir</button>`;
-    if(loja) bt += `<button onclick="editar('${p.id}')">Editar</button><button class="del" onclick="excluir('${p.id}')">Excluir</button>`;
+    bt += `<button onclick="editar('${p.id}')">Editar</button><button class="del" onclick="excluir('${p.id}')">Excluir</button>`;
     return `<div class="p ${p.estado==="entrega"?"e":p.estado==="final"?"f":""}">
       <h3>${esc(p.cliente)}</h3>
       <div class="m">${esc(p.endereco)}${p.telefone?` · <a href="tel:${esc(p.telefone)}">${esc(p.telefone)}</a>`:""}</div>
